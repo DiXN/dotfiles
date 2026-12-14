@@ -40,13 +40,10 @@ in
     (lib.mkIf cfg.enable {
     home.packages = [ cfg.package ];
 
-    home.activation.ompConfig = lib.mkIf (cfg.settings != null) {
-      after = [ "writeBoundary" ];
-      data = ''
-        run mkdir -p "$HOME/.omp/agent"
-        run install -m 600 ${configFile} "$HOME/.omp/agent/config.yml"
-      '';
-    };
+    home.activation.ompConfig = lib.mkIf (cfg.settings != null) (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run mkdir -p "$HOME/.omp/agent"
+      run install -m 600 ${configFile} "$HOME/.omp/agent/config.yml"
+    '');
 
     programs.omp = {
       settings = {
