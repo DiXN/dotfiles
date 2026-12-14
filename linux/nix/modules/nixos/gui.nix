@@ -26,22 +26,6 @@
       enable = true;
       compositor.name = "niri";
     };
-    # sddm = {
-    #   enable = true;
-    #   theme = "astronaut";
-    #   wayland.enable = true;
-    #   settings = {
-    #     Theme = {
-    #       Font = "Cantarell 10";
-    #     };
-    #     Users = {
-    #       DefaultUser = "mk";
-    #     };
-    #     Wayland = {
-    #       EnableHiDPI = true;
-    #     };
-    #   };
-    # };
     # Add Niri to the session packages
     sessionPackages = [ pkgs.niri ];
   };
@@ -71,12 +55,5 @@
   # Package management (system-wide packages)
   environment.systemPackages = with pkgs; [
     cantarell-fonts
-
-    (pkgs.callPackage ./sddm-astronaut.nix {
-      themeConfig = {
-        # Optional theme configuration
-        # Background = "/path/to/background.jpg";
-      };
-    })
   ];
 }
