@@ -1,4 +1,4 @@
-{ system, dms, quickshell, ... }:
+{ dms, ... }:
 
 let
   changelogSource = builtins.readFile "${dms.outPath}/quickshell/Services/ChangelogService.qml";
@@ -133,6 +133,5 @@ in
     };
 
     enableSystemMonitoring = true;
-    quickshell.package = quickshell.packages.${system}.default;
   };
 }

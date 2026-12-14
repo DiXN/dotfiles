@@ -58,10 +58,6 @@
       url = "github:AvengeMedia/DankMaterialShell/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    quickshell = {
-      url = "git+https://git.outfoxxed.me/quickshell/quickshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # Foreign-distro GL compat (nixGL). Only consumed by homeConfigurations.foreign.
     nixGL = {
       url = "github:nix-community/nixGL";
@@ -69,7 +65,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, niri, nixvim-config, sops-nix, disko, firefox-addons, dots-repo, dms, quickshell, nixGL, llm-agents, ... }:
+  outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, niri, nixvim-config, sops-nix, disko, firefox-addons, dots-repo, dms, nixGL, llm-agents, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -369,7 +365,7 @@ USAGE
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "bck";
-              home-manager.extraSpecialArgs = { inherit system zen-browser niri sops-nix firefox-addons dots-repo dms quickshell; };
+              home-manager.extraSpecialArgs = { inherit system zen-browser niri sops-nix firefox-addons dots-repo dms; };
               home-manager.users.mk.imports = [
                 ./modules/home/common.nix
               ];
@@ -398,7 +394,7 @@ USAGE
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "bck";
-              home-manager.extraSpecialArgs = { inherit system zen-browser niri sops-nix firefox-addons dots-repo dms quickshell; };
+              home-manager.extraSpecialArgs = { inherit system zen-browser niri sops-nix firefox-addons dots-repo dms; };
               home-manager.users.mk.imports = [
                 ./modules/home/common.nix
               ];
@@ -429,10 +425,10 @@ USAGE
               (final: prev: {
                 nixvim = nixvim-config.packages.${system}.default;
               })
-              (import ./overlays/nixgl-compat.nix { inherit system nixGL dms quickshell; })
+              (import ./overlays/nixgl-compat.nix { inherit system nixGL dms; })
             ];
           };
-          extraSpecialArgs = { inherit system niri dms quickshell; };
+          extraSpecialArgs = { inherit system niri dms; };
           modules = [
             {
               home.username = foreignUser;

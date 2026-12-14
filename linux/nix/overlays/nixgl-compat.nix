@@ -1,4 +1,4 @@
-{ system, nixGL, dms, quickshell }:
+{ system, nixGL, dms }:
 let
   lib = nixGL.inputs.nixpkgs.lib;
   nixglName =
@@ -21,12 +21,12 @@ in
 final: prev: {
   kitty = wrapBins "kitty" [ "kitty" "kitten" ] final prev;
   wezterm = wrapBins "wezterm" [ "wezterm" "wezterm-gui" "wezterm-mux-server" ] final prev;
-  # dms + quickshell come from flakes (not nixpkgs): nixGL binary up front,
+  # dms comes from a flake (not nixpkgs): nixGL binary up front,
   # share/ symlinked, quickshell on PATH so autostart finds `qs`.
   dms-shell-nixgl =
     let
       orig = dms.packages.${system}.dms-shell;
-      qsPkg = quickshell.packages.${system}.default;
+      qsPkg = prev.quickshell;
     in prev.runCommand "dms-shell-nixgl"
       { nativeBuildInputs = [ prev.makeWrapper ]; } ''
       mkdir -p $out/bin
