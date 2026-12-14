@@ -18,7 +18,7 @@
 
   home-manager.users.mk.programs.omp.enable = lib.mkForce false;
 
-  nix.gc.automatic = lib.mkForce false;
+  programs.nh.clean.enable = lib.mkForce false;
 
   systemd.services.nix-daemon.enable = lib.mkForce false;
   systemd.sockets.nix-daemon.enable = lib.mkForce false;

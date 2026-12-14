@@ -49,7 +49,6 @@
 
   # Power management
   services.upower.enable = true;
-  services.thermald.enable = true;
   powerManagement.enable = true;
 
   # Package management (system-wide packages)

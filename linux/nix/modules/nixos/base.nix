@@ -14,6 +14,7 @@
 
   # Basic system configuration
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.plymouth.enable = false;
 
@@ -33,35 +34,24 @@
 
   # Nix configuration
   nix = {
-    package = pkgs.nixVersions.stable;
-    settings = {
+    settings = (import ../../flake.nix).nixConfig // {
       auto-optimise-store = true;
       experimental-features = [ "nix-command" "flakes" ];
       accept-flake-config = true;
       trusted-users = [ "root" "mk" ];
+    };
+  };
 
-      # Configure binary caches
-      substituters = [
-        "https://cache.nixos.org"
-        "https://nix-community.cachix.org"
-        "https://niri.cachix.org"
-      ];
-      trusted-public-keys = [
-        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      ];
-    };
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 30d";
-    };
+  programs.nh = {
+    enable = true;
+    clean.enable = true;
+    clean.extraArgs = "--keep-since 30d";
   };
 
   # User configuration
   users.users.mk = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "video" "input" "autologin" "docker" "networkmanager" ];
+    extraGroups = [ "wheel" "video" "input" "networkmanager" ];
     shell = pkgs.zsh;
     initialPassword = "mk";
   };
@@ -109,11 +99,7 @@
 
   services.speechd.enable = false;
 
-  programs.zsh = {
-    enable = true;
-    autosuggestions.enable = true;
-    syntaxHighlighting.enable = true;
-  };
+  programs.zsh.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

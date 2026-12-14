@@ -1,9 +1,4 @@
 {
-  virtualisation.docker.rootless = {
-    enable = true;
-    setSocketVariable = true;
-  };
-
   # Podman configuration
   virtualisation.podman = {
     enable = true;

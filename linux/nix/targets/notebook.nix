@@ -19,6 +19,7 @@
   networking.networkmanager.wifi.powersave = lib.mkDefault true;
 
   services.power-profiles-daemon.enable = true;
+  services.thermald.enable = true;
 
   home-manager.users.mk.programs.niri.settings = {
     input.touch.map-to-output = "eDP-1";
