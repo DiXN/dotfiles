@@ -12,7 +12,7 @@ PluginComponent {
 
     readonly property string host: pluginData.host || "localhost"
     readonly property string port: pluginData.port || "6754"
-    readonly property string rawgApiKey: pluginData.rawgApiKey || ""
+    readonly property string rawgApiKey: pluginData.rawgApiKey || rawgKeyFile.text().trim()
     readonly property string posterDir: Quickshell.env("HOME") + "/Documents"
 
     readonly property bool connected: socket.status === WebSocket.Open
@@ -316,6 +316,11 @@ PluginComponent {
     }
 
     Component.onCompleted: scanPosters()
+
+    FileView {
+        id: rawgKeyFile
+        path: "/run/secrets/rawg_api_key"
+    }
 
     WebSocket {
         id: socket

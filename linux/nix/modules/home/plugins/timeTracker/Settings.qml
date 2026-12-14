@@ -22,7 +22,7 @@ PluginSettings {
     StringSetting {
         settingKey: "rawgApiKey"
         label: "RAWG API key"
-        description: "Used to download missing game posters into ~/Documents (shared with the Flutter GUI). Leave empty to use the GUI's key."
+        description: "Used to download missing game posters into ~/Documents (shared with the Flutter GUI). Leave empty to use /run/secrets/rawg_api_key."
         placeholder: "RAWG key"
     }
 }

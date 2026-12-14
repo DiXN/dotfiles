@@ -1,6 +1,11 @@
 { pkgs, ... }:
 
 {
+  sops.secrets.rawg_api_key = {
+    key = "timeTracker/rawg_api_key";
+    owner = "mk";
+  };
+
   home-manager.users.mk.imports = [
     ../home/niri.nix
     ../home/dms.nix
