@@ -1,6 +1,9 @@
 { pkgs, ... }:
 
 {
+  home.packages = [ pkgs.nerd-fonts.fira-code ];
+  fonts.fontconfig.enable = true;
+
   # Wezterm configuration
   programs.wezterm = {
     enable = true;
@@ -8,9 +11,8 @@
       local wezterm = require 'wezterm'
 
       return {
-          font = wezterm.font 'Fira Code Nerd Font Mono',
+          font = wezterm.font 'FiraCode Nerd Font Mono',
           font_size = 11.0,
-          default_prog = { '/bin/zsh' },
           window_background_opacity = 0.9,
           color_scheme = 'Abernathy',
           warn_about_missing_glyphs = false,
@@ -49,7 +51,7 @@
       sync_to_monitor = "yes";
       background_opacity = "0.9";
       background = "#3c3d4b";
-      font_family = "Fira Code Nerd Font Mono";
+      font_family = "FiraCode Nerd Font Mono";
       font_size = "12";
       mouse_enabled = "yes";
     };

@@ -4,6 +4,7 @@
   home.packages = with pkgs; [
     bat
     eza
+    dust
     nixvim
   ];
 
@@ -37,14 +38,11 @@
       ads = "$HOME/Documents/androidshare.sh";
       bd = "$HOME/Documents/brightness.sh down";
       bu = "$HOME/Documents/brightness.sh up";
-      eb = "sudo nvim /usr/bin/instantstatus";
       v = "nvim";
       sv = "sudo nvim";
       du = "dust";
       scp = "rsync -ah --progress";
-      docker = "podman";
-      vlang = "/usr/bin/v";
-      la = "exa --icons -l -a";
+      la = "eza --icons -l -a";
     };
     initContent = ''
       # AI provider keys (sops-rendered shared store)
@@ -56,7 +54,7 @@
       export BAT_THEME="ansi-dark"
 
       function spell() {
-        bash "$HOME/Documents/spell.sh $1"
+        bash "$HOME/Documents/spell.sh" "$1"
       }
 
       # Key bindings
@@ -68,7 +66,7 @@
       bindkey '^x' up-directory
 
       function opennewterm() {
-        st >/dev/null 2>&1 & disown
+        kitty >/dev/null 2>&1 & disown
       }
       zle -N opennewterm
       bindkey -s '^y' "opennewterm\n"

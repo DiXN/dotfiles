@@ -1,7 +1,19 @@
 { pkgs, inputs, ... }:
 
 let
-  addons = pkgs.firefox-addons;
+  extensions = with pkgs.firefox-addons; [
+    ublock-origin
+    bitwarden
+    return-youtube-dislikes
+    video-resumer
+    youtube-recommended-videos
+    tampermonkey
+    multi-account-containers
+    enhancer-for-youtube
+    metamask
+    languagetool
+    refined-github
+  ];
 in
 {
   imports = [
@@ -35,19 +47,7 @@ in
             "nordvpnproxy@nordvpn.com" = "https://addons.mozilla.org/firefox/downloads/file/4638627/nordvpn_proxy_extension-5.2.2.xpi";
             "unhook-reddit@example.com" = "https://addons.mozilla.org/firefox/downloads/file/4750081/unhook_for_reddit-1.2.3.xpi";
           };
-          sideloadedIds = with addons; map (p: p.addonId) [
-            ublock-origin
-            bitwarden
-            return-youtube-dislikes
-            video-resumer
-            youtube-recommended-videos
-            tampermonkey
-            multi-account-containers
-            enhancer-for-youtube
-            metamask
-            languagetool
-            refined-github
-          ];
+          sideloadedIds = map (p: p.addonId) extensions;
           allowPrivate = builtins.listToAttrs (map (id: {
             name = id;
             value = {
@@ -62,19 +62,7 @@ in
     profiles.mk = {
       isDefault = true;
       id = 0;
-      extensions.packages = with addons; [
-        ublock-origin
-        bitwarden
-        return-youtube-dislikes
-        video-resumer
-        youtube-recommended-videos
-        tampermonkey
-        multi-account-containers
-        enhancer-for-youtube
-        metamask
-        languagetool
-        refined-github
-      ];
+      extensions.packages = extensions;
       settings = {
         "extensions.allowPrivateBrowsingByDefault" = true;
         "extensions.autoDisableScopes" = 0;

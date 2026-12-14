@@ -54,7 +54,7 @@
       toggle_hud = "Shift_R+F12";
       toggle_logging = "Shift_L+F2";
       upload_log = "F5";
-      output_folder = "/home/mk";
+      output_folder = config.home.homeDirectory;
       media_player_name = "spotify";
       toggle_fps_limit = "F1";
     };
@@ -83,8 +83,6 @@
     "gtk-4.0/assets".source = "${config.gtk.theme.package}/share/themes/${config.gtk.theme.name}/gtk-4.0/assets";
     "gtk-4.0/gtk.css".source = "${config.gtk.theme.package}/share/themes/${config.gtk.theme.name}/gtk-4.0/gtk.css";
     "gtk-4.0/gtk-dark.css".source = "${config.gtk.theme.package}/share/themes/${config.gtk.theme.name}/gtk-4.0/gtk-dark.css";
-
-    # Removed external user.js file in favor of inline content in the activation script
 
     # For applications that use Electron
     "electron-flags.conf".text = ''
