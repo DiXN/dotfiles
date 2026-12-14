@@ -58,6 +58,10 @@
       url = "github:AvengeMedia/DankMaterialShell/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    time-tracker = {
+      url = "github:DiXN/TimeTracker/dms-plugin";
+      flake = false;
+    };
     # Foreign-distro GL compat (nixGL). Only consumed by the foreign-distro homeConfigurations.
     nixGL = {
       url = "github:nix-community/nixGL";
@@ -77,6 +81,7 @@
         llm-agents.overlays.shared-nixpkgs
         (final: prev: {
           nixvim = nixvim-config.packages.${system}.default;
+          time-tracker = final.callPackage ./pkgs/time-tracker.nix { src = inputs.time-tracker; };
         })
       ];
 

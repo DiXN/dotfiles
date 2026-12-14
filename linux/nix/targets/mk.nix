@@ -7,6 +7,7 @@
     ../modules/nixos/gui.nix
     ../modules/nixos/containers.nix
     ../modules/nixos/yubikey.nix
+    ../modules/nixos/time-tracker.nix
   ];
 
   networking.hostName = "mk-vm";
