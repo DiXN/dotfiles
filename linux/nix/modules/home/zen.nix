@@ -1,11 +1,11 @@
-{ pkgs, zen-browser, ... }:
+{ pkgs, inputs, ... }:
 
 let
   addons = pkgs.firefox-addons;
 in
 {
   imports = [
-    zen-browser.homeModules.beta
+    inputs.zen-browser.homeModules.beta
   ];
 
   programs.zen-browser = {

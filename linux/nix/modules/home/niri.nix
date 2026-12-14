@@ -1,8 +1,8 @@
-{ config, pkgs, niri, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
-    niri.homeModules.niri
+    inputs.niri.homeModules.niri
   ];
 
   home.packages = with pkgs; [

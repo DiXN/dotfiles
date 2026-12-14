@@ -1,11 +1,13 @@
-{ system, nixGL, dms }:
+{ nixGL, dms }:
+final: prev:
 let
-  lib = nixGL.inputs.nixpkgs.lib;
+  inherit (prev) lib;
+  system = prev.stdenv.hostPlatform.system;
   nixglName =
     let v = builtins.getEnv "HM_NIXGL";
     in if v == "" then "nixGLIntel" else v;
   nixglBin = nixGL.packages.${system}.${nixglName};
-  wrapBins = name: bins: final: prev:
+  wrapBins = name: bins:
     prev.symlinkJoin {
       name = "${prev.${name}.name}-nixgl";
       paths = [ prev.${name} ];
@@ -18,9 +20,9 @@ let
       '') bins;
     };
 in
-final: prev: {
-  kitty = wrapBins "kitty" [ "kitty" "kitten" ] final prev;
-  wezterm = wrapBins "wezterm" [ "wezterm" "wezterm-gui" "wezterm-mux-server" ] final prev;
+{
+  kitty = wrapBins "kitty" [ "kitty" "kitten" ];
+  wezterm = wrapBins "wezterm" [ "wezterm" "wezterm-gui" "wezterm-mux-server" ];
   # dms comes from a flake (not nixpkgs): nixGL binary up front,
   # share/ symlinked, quickshell on PATH so autostart finds `qs`.
   dms-shell-nixgl =

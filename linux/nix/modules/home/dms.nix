@@ -1,16 +1,16 @@
-{ config, lib, pkgs, dms, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   cfg = config.programs.dank-material-shell;
   plugins = pkgs.callPackage ./plugins { };
-  changelogSource = builtins.readFile "${dms.outPath}/quickshell/Services/ChangelogService.qml";
+  changelogSource = builtins.readFile "${inputs.dms}/quickshell/Services/ChangelogService.qml";
   changelogMatch = builtins.match ".*currentVersion: \"([^\"]+)\".*" changelogSource;
   changelogVersion = if changelogMatch == null then throw "ChangelogService.qml: currentVersion not found" else builtins.head changelogMatch;
 in
 {
   imports = [
-    dms.homeModules.dank-material-shell
-    dms.homeModules.niri
+    inputs.dms.homeModules.dank-material-shell
+    inputs.dms.homeModules.niri
   ];
 
   home.packages = [ pkgs.curl ];

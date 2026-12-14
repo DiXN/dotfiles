@@ -1,9 +1,9 @@
-{ dots-repo, lib, ... }:
+{ inputs, lib, ... }:
 
 {
-  home.file."Documents/repos/dotfiles".source = dots-repo;
+  home.file."Documents/repos/dotfiles".source = inputs.dots-repo;
 
-  home.file."Pictures/wallpapers".source = "${dots-repo}/Pictures/wallpapers";
+  home.file."Pictures/wallpapers".source = "${inputs.dots-repo}/Pictures/wallpapers";
 
   home.activation.dotsScripts = lib.hm.dag.entryAfter ["writeBoundary"] ''
     mkdir -p $HOME/Documents
