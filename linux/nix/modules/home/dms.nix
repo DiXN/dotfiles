@@ -1,6 +1,8 @@
-{ dms, ... }:
+{ config, lib, pkgs, dms, ... }:
 
 let
+  cfg = config.programs.dank-material-shell;
+  plugins = pkgs.callPackage ./plugins { };
   changelogSource = builtins.readFile "${dms.outPath}/quickshell/Services/ChangelogService.qml";
   changelogMatch = builtins.match ".*currentVersion: \"([^\"]+)\".*" changelogSource;
   changelogVersion = if changelogMatch == null then throw "ChangelogService.qml: currentVersion not found" else builtins.head changelogMatch;
@@ -10,6 +12,8 @@ in
     dms.homeModules.dank-material-shell
     dms.homeModules.niri
   ];
+
+  home.packages = [ pkgs.curl ];
 
   xdg.configFile."DankMaterialShell/.changelog-${changelogVersion}".text = "";
 
@@ -54,6 +58,16 @@ in
       showWorkspaceApps = true;
       runningAppsCurrentWorkspace = false;
 
+      controlCenterWidgets = map (id: { inherit id; enabled = true; width = 50; }) [
+        "volumeSlider"
+        "brightnessSlider"
+        "wifi"
+        "bluetooth"
+        "audioOutput"
+        "audioInput"
+        "darkMode"
+      ];
+
       barConfigs = [
         {
           id = "default";
@@ -71,8 +85,12 @@ in
             { id = "music"; enabled = true; }
             { id = "clock"; enabled = true; }
             { id = "weather"; enabled = true; }
-            { id = "yubikeyOath"; enabled = true; }
-          ];
+          ] ++ map (id: { inherit id; enabled = true; }) (lib.filter (id: cfg.plugins.${id}.enable or false) [
+            "cod4-server-browser"
+            "yubikeyOath"
+            "govee"
+            "timeTracker"
+          ]);
           rightWidgets = [
             { id = "privacyIndicator"; enabled = true; }
             { id = "systemTray"; enabled = true; }
@@ -121,7 +139,7 @@ in
 
     plugins."yubikeyOath" = {
       enable = true;
-      src = ./plugins/yubikeyOath;
+      src = plugins.yubikeyOath;
       # Declared here because plugin_settings.json is store-managed
       # (managePluginSettings); UI toggles won't persist across rebuilds.
       settings = {
@@ -131,6 +149,9 @@ in
         codeGrouping = "half";
       };
     };
+
+    plugins."cod4-server-browser".src = plugins.cod4;
+    plugins."timeTracker".src = plugins.timeTracker;
 
     enableSystemMonitoring = true;
   };

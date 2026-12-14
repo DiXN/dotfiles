@@ -14,6 +14,8 @@
 
   networking.hostName = "mk-notebook";
 
+  home-manager.users.mk.imports = [ ../modules/home/dms-lan.nix ];
+
   networking.networkmanager.wifi.powersave = lib.mkDefault true;
 
   services.power-profiles-daemon.enable = true;

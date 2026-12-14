@@ -1,0 +1,12 @@
+{
+    "id": "display-switcher",
+    "type": "widget",
+    "name": "Display Switcher",
+    "description": "Switch focus between monitors on Niri or Mango",
+    "author": "Antigravity",
+    "version": "1.0.0",
+    "component": "DisplaySwitcher.qml",
+    "capabilities": [
+        "control-center"
+    ]
+}

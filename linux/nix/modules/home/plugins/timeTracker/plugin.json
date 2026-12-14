@@ -1,0 +1,18 @@
+{
+    "id": "timeTracker",
+    "name": "Time Tracker",
+    "description": "Live game time tracking, pause control and playtime statistics from the TimeTracker daemon.",
+    "version": "1.0.0",
+    "author": "mk",
+    "type": "composite",
+    "capabilities": ["daemon", "dankbar-widget"],
+    "components": {
+        "daemon": "./TimeTrackerDaemon.qml",
+        "widget": "./TimeTrackerWidget.qml"
+    },
+    "icon": "timer",
+    "settings": "./Settings.qml",
+    "requires_dms": ">=1.5.3",
+    "dependencies": ["curl"],
+    "permissions": ["settings_read", "settings_write", "network"]
+}

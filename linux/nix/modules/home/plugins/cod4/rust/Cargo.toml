@@ -1,0 +1,18 @@
+[package]
+name = "cod4qml"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cxx = "1"
+cxx-qt = "0.10"
+cxx-qt-lib = { version = "0.10", features = ["qt_full"] }
+smol = "2"
+async-executor = "1"
+futures-lite = "2"
+
+[build-dependencies]
+cxx-qt-build = "0.10"

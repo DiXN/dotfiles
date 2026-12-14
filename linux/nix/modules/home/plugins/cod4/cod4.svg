@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <filter id="star-composite" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow in="SourceAlpha" dx="1.5" dy="3.5" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.75" result="shadow"/>
+      <feDropShadow in="SourceAlpha" dx="-1" dy="-2" stdDeviation="4" flood-color="#32d640" flood-opacity="0.28" result="top-glow"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="soft-star"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="top-glow"/>
+        <feMergeNode in="soft-star"/>
+      </feMerge>
+    </filter>
+
+    <filter id="four-filter" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow in="SourceAlpha" dx="2.5" dy="3.5" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.75" result="shadow"/>
+      <feDropShadow in="SourceAlpha" dx="0" dy="0" stdDeviation="4.5" flood-color="#20b82e" flood-opacity="0.22" result="glow-wide"/>
+      <feDropShadow in="SourceAlpha" dx="0" dy="0" stdDeviation="1.8" flood-color="#34d642" flood-opacity="0.38" result="glow-tight"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="glow-wide"/>
+        <feMergeNode in="glow-tight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="star-clip">
+      <polygon points="127.5,9.5 156.0,97.3 248.3,97.3 173.6,151.5 202.1,239.2 127.5,185.0 52.9,239.2 81.4,151.5 6.7,97.3 99.0,97.3"/>
+    </clipPath>
+
+    <pattern id="scanlines" width="4" height="3" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1.5" fill="#001804" opacity="0.24"/>
+      <rect x="0" y="1.5" width="4" height="1.5" fill="#aaffb0" opacity="0.06"/>
+    </pattern>
+
+    <linearGradient id="g0a" x1="127.5" y1="9.5" x2="156" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#d6fed2"/>
+      <stop offset="70%" stop-color="#9cf490"/>
+      <stop offset="100%" stop-color="#72e468"/>
+    </linearGradient>
+
+    <linearGradient id="g0b" x1="127.5" y1="9.5" x2="100" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c6f8c0"/>
+      <stop offset="40%" stop-color="#74dc7e"/>
+      <stop offset="85%" stop-color="#3cb246"/>
+      <stop offset="100%" stop-color="#2a9034"/>
+    </linearGradient>
+
+    <linearGradient id="g1a" x1="156" y1="97.3" x2="248.3" y2="97.3" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a8f69e"/>
+      <stop offset="45%" stop-color="#e0ffd8"/>
+      <stop offset="80%" stop-color="#a6f29e"/>
+      <stop offset="100%" stop-color="#74dc6a"/>
+    </linearGradient>
+
+    <linearGradient id="g1b" x1="248.3" y1="97.3" x2="160" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#98e88e"/>
+      <stop offset="40%" stop-color="#4ea855"/>
+      <stop offset="85%" stop-color="#27792f"/>
+      <stop offset="100%" stop-color="#18561f"/>
+    </linearGradient>
+
+    <linearGradient id="g2a" x1="173.6" y1="151.5" x2="198" y2="225" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#226f2a"/>
+      <stop offset="50%" stop-color="#16511d"/>
+      <stop offset="100%" stop-color="#0a3211"/>
+    </linearGradient>
+
+    <linearGradient id="g2b" x1="202.1" y1="239.2" x2="135" y2="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#185721"/>
+      <stop offset="50%" stop-color="#1f6927"/>
+      <stop offset="100%" stop-color="#0d3b14"/>
+    </linearGradient>
+
+    <linearGradient id="g3a" x1="127.5" y1="185" x2="60" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#134718"/>
+      <stop offset="55%" stop-color="#195f23"/>
+      <stop offset="100%" stop-color="#0e3c15"/>
+    </linearGradient>
+
+    <linearGradient id="g3b" x1="52.9" y1="239.2" x2="92" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1d6628"/>
+      <stop offset="50%" stop-color="#24782f"/>
+      <stop offset="100%" stop-color="#16501e"/>
+    </linearGradient>
+
+    <linearGradient id="g4a" x1="81.4" y1="151.5" x2="18" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#21732a"/>
+      <stop offset="50%" stop-color="#288334"/>
+      <stop offset="100%" stop-color="#195922"/>
+    </linearGradient>
+
+    <linearGradient id="g4b" x1="6.7" y1="97.3" x2="110" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#287d32"/>
+      <stop offset="45%" stop-color="#46a350"/>
+      <stop offset="85%" stop-color="#2c7c34"/>
+      <stop offset="100%" stop-color="#1f6527"/>
+    </linearGradient>
+
+    <radialGradient id="specular-glare" cx="146" cy="114" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>
+      <stop offset="30%" stop-color="#d4fed6" stop-opacity="0.26"/>
+      <stop offset="65%" stop-color="#46dc54" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#00aa20" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glare-streak" cx="152" cy="112" r="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="40%" stop-color="#c4ffc8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#00aa20" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g filter="url(#star-composite)">
+    <g id="star-facets">
+      <polygon points="127.5,136.5 127.5,9.5 156.0,97.3" fill="url(#g0a)"/>
+      <polygon points="127.5,136.5 99.0,97.3 127.5,9.5" fill="url(#g0b)"/>
+      <polygon points="127.5,136.5 156.0,97.3 248.3,97.3" fill="url(#g1a)"/>
+      <polygon points="127.5,136.5 248.3,97.3 173.6,151.5" fill="url(#g1b)"/>
+      <polygon points="127.5,136.5 173.6,151.5 202.1,239.2" fill="url(#g2a)"/>
+      <polygon points="127.5,136.5 202.1,239.2 127.5,185.0" fill="url(#g2b)"/>
+      <polygon points="127.5,136.5 127.5,185.0 52.9,239.2" fill="url(#g3a)"/>
+      <polygon points="127.5,136.5 52.9,239.2 81.4,151.5" fill="url(#g3b)"/>
+      <polygon points="127.5,136.5 81.4,151.5 6.7,97.3" fill="url(#g4a)"/>
+      <polygon points="127.5,136.5 6.7,97.3 99.0,97.3" fill="url(#g4b)"/>
+    </g>
+
+    <g clip-path="url(#star-clip)">
+      <rect x="0" y="0" width="256" height="256" fill="url(#scanlines)"/>
+      <ellipse cx="152" cy="112" rx="54" ry="18" fill="url(#glare-streak)"/>
+      <ellipse cx="146" cy="114" rx="46" ry="34" fill="url(#specular-glare)"/>
+    </g>
+  </g>
+
+  <g filter="url(#four-filter)">
+    <path d="M 194.5 105 L 230.5 105 L 230.5 194 L 246.5 194 L 246.5 216.5 L 230.5 216.5 L 230.5 243.5 L 196.5 243.5 L 196.5 216.5 L 137.5 216.5 L 137.5 194 Z M 196.5 138 L 196.5 194 L 160.5 194 Z"
+          fill="#040604"
+          fill-rule="evenodd"
+          stroke="#2dc83a"
+          stroke-width="1"
+          stroke-opacity="0.35"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          paint-order="stroke fill"/>
+  </g>
+</svg>

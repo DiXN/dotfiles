@@ -1,0 +1,22 @@
+{
+  "id": "rgbTemp",
+  "name": "RGB Temperature",
+  "description": "Sets the MSI Mystic Light (MS-7D75) color from CPU (Tccd1) temperature and dims while configured processes run.",
+  "version": "1.0.0",
+  "author": "mk",
+  "type": "daemon",
+  "capabilities": [
+    "daemon"
+  ],
+  "component": "./RgbDaemon.qml",
+  "icon": "palette",
+  "dependencies": [
+    "pgrep"
+  ],
+  "permissions": [
+    "process",
+    "settings_read",
+    "settings_write"
+  ],
+  "settings": "./Settings.qml"
+}

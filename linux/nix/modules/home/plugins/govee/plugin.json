@@ -1,0 +1,14 @@
+{
+    "id": "govee",
+    "name": "Govee Lights",
+    "description": "Control Govee lights over the LAN API: power, brightness, color temperature and color.",
+    "version": "1.0.0",
+    "author": "mk",
+    "type": "widget",
+    "capabilities": ["dankbar-widget"],
+    "component": "./GoveeWidget.qml",
+    "icon": "lightbulb",
+    "settings": "./Settings.qml",
+    "requires_dms": ">=1.5.3",
+    "permissions": ["settings_read", "settings_write", "network"]
+}
